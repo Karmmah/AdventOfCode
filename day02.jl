@@ -22,7 +22,6 @@ function checkReport(rep)
 	#increasing::Bool = sum(rep)/length(rep)>rep[1]
 	#increasing::Bool = sum(rep[1:Int(round(length(rep)/2))])/Int(round(length(rep/2))) < sum(rep[Int(round(length(rep)/2))+1:end])/(length(rep)-Int(round(length(rep/2))))
 	safety::Bool = true
-	#if increasing && rep[1]>rep[2]
 	increasing && rep[1]>rep[2] ? (return false) : nothing
 	for i=2 : length(rep)
 		if increasing
@@ -37,29 +36,19 @@ function checkReport(rep)
 end
 
 
-function fullcalcReportSafeties(reports::Vector{Vector{Int}})
+function calcReportSafeties(reports::Vector{Vector{Int}})
 	reportSafeties::Vector{Bool} = []
-	#unsafetyIndexes::Vector{Int} = [] #where unsafeties are located
 	for rep in reports
 		safety::Bool= checkReport(rep)
-		#push!(reportSafeties,safety); push!(unsafetyIndexes,unsafetyIndex)
 		push!(reportSafeties,safety)
 	end
-	#return reportSafeties,unsafetyIndexes
 	return reportSafeties
 end
 
 
-function calcReportSafeties(reports::Vector{Vector{Int}})
-	#return fullcalcReportSafeties(reports)[1]
-	return fullcalcReportSafeties(reports)
-end
-
-
-function fullcalcReportSafetiesWithDampener(reports::Vector{Vector{Int}})
-	reportSafeties::Vector{Bool}= fullcalcReportSafeties(reports)
+function calcReportSafetiesWithDampener(reports::Vector{Vector{Int}})
+	reportSafeties::Vector{Bool}= calcReportSafeties(reports)
 	for (i,rep) in enumerate(reports)
-		#if reportSafeties[i] == 1; continue; end #skip already safe reports
 		reportSafeties[i]==1 ? continue : nothing #skip already safe reports
 		#check every permutation of unsafe reports
 		safety::Bool = false
@@ -74,11 +63,6 @@ function fullcalcReportSafetiesWithDampener(reports::Vector{Vector{Int}})
 	return reportSafeties
 end
 
-function calcReportSafetiesWithDampener(reports::Vector{Vector{Int}})
-	#return fullcalcReportSafetiesWithDampener(reports)[1]
-	return fullcalcReportSafetiesWithDampener(reports)
-end
-
 
 function main(inputFile::String,withDamper::Bool)
 	reports::Vector{Vector{Int}} = readReports(inputFile)
@@ -88,10 +72,8 @@ function main(inputFile::String,withDamper::Bool)
 		reportSafeties = calcReportSafeties(reports)
 	else
 		reportSafeties = calcReportSafetiesWithDampener(reports)
-		#reportSafeties,unsafetyIndexes = fullcalcReportSafetiesWithDampener(reports)
 	end
 	return sum(reportSafeties), reportSafeties
-	#return sum(reportSafeties), reportSafeties, unsafetyIndexes
 end
 
 
