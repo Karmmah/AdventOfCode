@@ -5,7 +5,7 @@ https://adventofcode.com/2024/day/4
 =#
 
 
-function readWordSearch(inputFile::String)
+function readWordSearch(inputFile::String)::Matrix{Char}
 	f = open(inputFile,"r")
 	lines::Vector{String} = readlines(f)
 	close(f)
@@ -67,7 +67,7 @@ function main()
 
 	@info "Part 1"
 	inputFile::String = "day04InputTest"
-	wordSearch = readWordSearch(inputFile)
+	wordSearch::Matrix{Char} = readWordSearch(inputFile)
 	appearanceCount::Int = countXMASAppearances(wordSearch)
 	println("(test input) appearances: $appearanceCount")
 	@assert appearanceCount==18
