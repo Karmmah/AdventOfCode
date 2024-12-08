@@ -49,8 +49,7 @@ end
 function calcTotCalRes(equations::Vector{Vector{Int}},withConCat::Bool)::Int
 	totCalRes::Int = 0
 	for e in equations
-		c = checkEq(e,withConCat)
-		c ? totCalRes+=e[1] : nothing
+		checkEq(e,withConCat) ? totCalRes+=e[1] : nothing
 	end
 	return totCalRes
 end
@@ -67,23 +66,18 @@ function main()
 	inputFile::String = "day07Input"
 	equations::Vector{Vector{Int}} = readInput(inputFile)
 	totCalRes::Int = calcTotCalRes(equations,false)
-	println("(test input) total calibration result: $totCalRes")
+	println("total calibration result: $totCalRes")
 	#wrong answers: 737026386135(low)
 	@assert totCalRes == 42283209483350
 
 	@info "Part 2"
-	inputFileTest = "day07InputTest"
-	equationsTest = readInput(inputFileTest)
-	#equationsTest = [[192,17,8,14]]
 	totCalResTest = calcTotCalRes(equationsTest,true)
 	println("(test input) total calibration result: $totCalResTest")
 	@assert totCalResTest == 11387
-	inputFile = "day07Input"
-	equations = readInput(inputFile)
 	totCalRes = calcTotCalRes(equations,true)
 	println("total calibration result: $totCalRes")
 	#wrong answers: 495347104989714(low)
-	@assert totCalResTest == 1026766857276279
+	@assert totCalRes == 1026766857276279
 
 end
 
