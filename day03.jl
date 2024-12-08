@@ -91,12 +91,12 @@ function main()
 
 	@info "Part 1"
 	@debug "checking test input"
-	inputFile::String = "day03InputTest"
+	inputFile::String = "input/day03InputTest"
 	memoryRes::Int = calcMemoryResult(inputFile,false)
 	@assert memoryRes==161
 	@debug "test input ok"
 	@debug "running real input"
-	inputFile = "day03Input"
+	inputFile = "input/day03Input"
 	memoryRes = calcMemoryResult(inputFile,false)
 	println("memory result: $memoryRes")
 	@assert memoryRes==153469856
@@ -104,12 +104,12 @@ function main()
 
 	@info "Part 2"
 	@debug "checking test input"
-	inputFile = "day03InputTest"
+	inputFile = "input/day03InputTest"
 	memoryRes = calcMemoryResult(inputFile,true)
 	@assert memoryRes==48
 	@debug "test input ok"
 	@debug "running real input"
-	inputFile = "day03Input"
+	inputFile = "input/day03Input"
 	memoryRes = calcMemoryResult(inputFile,true)
 	println("memory result: $memoryRes")
 	#wrong answers: 78965138(high)

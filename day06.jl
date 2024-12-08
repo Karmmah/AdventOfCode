@@ -131,27 +131,27 @@ end
 function main()
 
 	@info "reading inputs"
-	mapTest::Matrix{String} = readMap("day06InputTest")
+	mapTest::Matrix{String} = readMap("input/day06InputTest")
 	startingPosTest::Vector{Int} = getStartingPos(mapTest)
-	map::Matrix{String} = readMap("day06Input")
+	map::Matrix{String} = readMap("input/day06Input")
 	startingPos::Vector{Int} = getStartingPos(map)
 
 	@info "Part 1"
 	mapTest,visitedPosNumTest::Int,pathIndexesTest::Matrix{Int} = tracePath(mapTest,startingPosTest)
-	printPathIndexes(pathIndexesTest)
-	printMap(mapTest,startingPosTest)
+	#printPathIndexes(pathIndexesTest)
+	#printMap(mapTest,startingPosTest)
 	@info "(test input) visited positions: $visitedPosNumTest"
 	@assert visitedPosNumTest==41
 	map,visitedPosNum,pathIndexes::Matrix{Int} = tracePath(map,startingPos)
 	#printMap(mapTest,startingPosTest)
 	println("visited positions: $visitedPosNum")
-	@assert visitedPosNumTest==4789
+	@assert visitedPosNum==4789
 
 	@info "Part 2"
 	obsPosCountTest::Int = countObstructionPossibilites(mapTest,startingPosTest,pathIndexesTest)
 	@info "(test input) number of obstruction possibilites:", obsPosCountTest
 	@assert obsPosCountTest == 6
-	@time obsPosCount::Int = countObstructionPossibilites(map,startingPos,pathIndexes)
+	obsPosCount::Int = countObstructionPossibilites(map,startingPos,pathIndexes)
 	println("number of obstruction possibilites:", obsPosCount)
 	@assert obsPosCount == 1304
 

@@ -71,24 +71,24 @@ end
 function main()
 
 	@info "Part 1"
-	inputFile::String = "day05InputTest"
+	inputFile::String = "input/day05InputTest"
 	updates::Vector{Vector{Int}}, pageOrderingRules::Dict{Int,Vector{Int}} = readInput(inputFile)
 	midNumSum::Int = calcMidNumSum(updates,pageOrderingRules)
 	println("(test input) sum of middle numbers: $midNumSum")
 	@assert midNumSum == 143
-	inputFile = "day05Input"
+	inputFile = "input/day05Input"
 	updates, pageOrderingRules = readInput(inputFile)
 	midNumSum = calcMidNumSum(updates,pageOrderingRules)
 	println("sum of middle numbers: $midNumSum")
 	@assert midNumSum == 5509
 
 	@info "Part 2"
-	inputFile = "day05InputTest"
+	inputFile = "input/day05InputTest"
 	updates, pageOrderingRules = readInput(inputFile)
 	midNumSum = calcMidNumSumForCorrected(updates,pageOrderingRules)
 	println("(test input) sum of middle numbers: $midNumSum")
 	@assert midNumSum == 123
-	inputFile = "day05Input"
+	inputFile = "input/day05Input"
 	updates, pageOrderingRules = readInput(inputFile)
 	midNumSum = calcMidNumSumForCorrected(updates,pageOrderingRules)
 	println("sum of middle numbers: $midNumSum")

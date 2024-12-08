@@ -66,24 +66,24 @@ end
 function main()
 
 	@info "Part 1"
-	inputFile::String = "day04InputTest"
+	inputFile::String = "input/day04InputTest"
 	wordSearch::Matrix{Char} = readWordSearch(inputFile)
 	appearanceCount::Int = countXMASAppearances(wordSearch)
 	println("(test input) appearances: $appearanceCount")
 	@assert appearanceCount==18
-	inputFile = "day04Input"
+	inputFile = "input/day04Input"
 	wordSearch = readWordSearch(inputFile)
 	appearanceCount = countXMASAppearances(wordSearch)
 	println("appearances: $appearanceCount")
 	@assert appearanceCount==2397
 
 	@info "Part 2"
-	inputFile = "day04InputTest"
+	inputFile = "input/day04InputTest"
 	wordSearch = readWordSearch(inputFile)
 	appearanceCount = countX_MASAppearances(wordSearch)
 	println("(test input) appearances: $appearanceCount")
 	@assert appearanceCount==9
-	inputFile = "day04Input"
+	inputFile = "input/day04Input"
 	wordSearch = readWordSearch(inputFile)
 	appearanceCount = countX_MASAppearances(wordSearch)
 	println("appearances: $appearanceCount")

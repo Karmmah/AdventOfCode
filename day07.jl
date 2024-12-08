@@ -58,12 +58,12 @@ end
 function main()
 
 	@info "Part 1"
-	inputFileTest::String = "day07InputTest"
+	inputFileTest::String = "input/day07InputTest"
 	equationsTest::Vector{Vector{Int}} = readInput(inputFileTest)
 	totCalResTest::Int = calcTotCalRes(equationsTest,false)
 	println("(test input) total calibration result: $totCalResTest")
 	@assert totCalResTest == 3749
-	inputFile::String = "day07Input"
+	inputFile::String = "input/day07Input"
 	equations::Vector{Vector{Int}} = readInput(inputFile)
 	totCalRes::Int = calcTotCalRes(equations,false)
 	println("total calibration result: $totCalRes")

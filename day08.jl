@@ -74,9 +74,9 @@ end
 
 function main()
 
-	cityMapTest::Matrix{Char} = readInput("day08InputTest")
+	cityMapTest::Matrix{Char} = readInput("input/day08InputTest")
 	#printCityMap(cityMapTest)
-	cityMap::Matrix{Char} = readInput("day08Input")
+	cityMap::Matrix{Char} = readInput("input/day08Input")
 	antennaLocationsTest::Dict{Char,Vector{Vector{Int}}} = getAntennaLocations(cityMapTest)
 	antennaLocations::Dict{Char,Vector{Vector{Int}}} = getAntennaLocations(cityMap)
 

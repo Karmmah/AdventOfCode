@@ -80,7 +80,7 @@ end
 if abspath(PROGRAM_FILE) == @__FILE__
 
 	@info "Part 1"
-	inputFile::String = "day02Input"
+	inputFile::String = "input/day02Input"
 	sumSafeReports::Int,reportSafeties::Vector{Bool} = main(inputFile,false)
 	try
 		@assert sumSafeReports==442
@@ -90,15 +90,15 @@ if abspath(PROGRAM_FILE) == @__FILE__
 	println("number of safe reports: $(sumSafeReports)")
 
 	@info "Part 2"
-	#inputFile::String = "day02InputTest"
-	#inputFile = "day02InputTestCustom"
+	#inputFile::String = "input/day02InputTest"
+	#inputFile = "input/day02InputTestCustom"
 	#sumSafeReports,reportSafeties = main(inputFile,true)
 	#try
 	#	@assert reportSafeties==[1,1,1,1,1,1,1,1,1,1]
 	#catch e
 	#	@error e, reportSafeties
 	#end
-	inputFile = "day02Input"
+	inputFile = "input/day02Input"
 	sumSafeReports,reportSafeties = main(inputFile,true)
 	try
 		@assert sumSafeReports==493

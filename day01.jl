@@ -88,8 +88,8 @@ end
 
 if abspath(PROGRAM_FILE) == @__FILE__
 	using Plots
-	#inputFile::String = "day01InputTest"
-	inputFile::String = "day01Input"
+	#inputFile::String = "input/day01InputTest"
+	inputFile::String = "input/day01Input"
 	main(inputFile)
 end
 
