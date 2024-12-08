@@ -2,6 +2,9 @@
 
 #=
 https://adventofcode.com/2024/day/6
+
+WARNING: Horrible code today
+puzzle rating: 1/10
 =#
 
 using Printf
@@ -142,14 +145,15 @@ function main()
 	map,visitedPosNum,pathIndexes::Matrix{Int} = tracePath(map,startingPos)
 	#printMap(mapTest,startingPosTest)
 	println("visited positions: $visitedPosNum")
-	#@assert visitedPosNumTest==4789
+	@assert visitedPosNumTest==4789
 
 	@info "Part 2"
 	obsPosCountTest::Int = countObstructionPossibilites(mapTest,startingPosTest,pathIndexesTest)
 	@info "(test input) number of obstruction possibilites:", obsPosCountTest
 	@assert obsPosCountTest == 6
-	obsPosCount::Int = countObstructionPossibilites(map,startingPos,pathIndexes)
+	@time obsPosCount::Int = countObstructionPossibilites(map,startingPos,pathIndexes)
 	println("number of obstruction possibilites:", obsPosCount)
+	@assert obsPosCount == 1304
 
 end
 
