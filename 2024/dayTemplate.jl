@@ -20,22 +20,22 @@ function main()
 	@info "Part 1"
 	
 	println("(test input)")
-	@assert  == -1
-	@time begin
-	
-	println("")
-	@assert  == -1
-	end
+	#@assert  == -1
+	#@time begin
+	#
+	#println("")
+	#@assert  == -1
+	#end
 
-	@info "Part 2"
-	
-	println("(test input)")
-	@assert  == -1
-	@time begin
-	
-	println("")
-	@assert  == -1
-	end
+	#@info "Part 2"
+	#
+	#println("(test input)")
+	#@assert  == -1
+	#@time begin
+	#
+	#println("")
+	#@assert  == -1
+	#end
 
 end
 
