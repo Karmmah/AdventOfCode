@@ -11,7 +11,10 @@ function readInput(inputFile::String)::Vector{Vector{Int}}
 	close(f)
 	equations::Vector{Vector{Int}} = []
 	function getValues(line::String)
-		return map(sp->parse(Int,sp),(sp=split(line," ");sp[1]=sp[1][1:end-1];sp))
+		return map(
+			sp->parse(Int,sp),
+			(sp=split(line," ");sp[1]=sp[1][1:end-1];sp)
+			)
 	end
 	map(l->push!(equations,getValues(l)),lines)
 	return equations

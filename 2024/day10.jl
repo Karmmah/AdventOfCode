@@ -11,7 +11,10 @@ function readInput(inputFile::String)
 	close(f)
 	topoMap = Matrix{Int}(undef,length(lines),length(lines[1]))
 	for (i,l) in enumerate(lines)
-		topoMap[i,:] = map(x->parse(Int,x),collect(l))
+		topoMap[i,:] = map(
+			x->parse(Int,x),
+			collect(l)
+			)
 	end
 	return topoMap
 end

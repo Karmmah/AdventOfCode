@@ -15,7 +15,7 @@ end
 function main()
 
 	 = readInput("input/dayXXInputTest")
-	 = readInput("input/dayXXInput")
+	# = readInput("input/dayXXInput")
 
 	@info "Part 1"
 	

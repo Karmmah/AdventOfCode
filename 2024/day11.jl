@@ -10,7 +10,10 @@ apparently memoization is needed, otherwise it runs forever
 
 function readInput(inputFile::String)::Vector{Int}
 	f = open(inputFile,"r")
-	stones::Vector{Int} = map(x->parse(Int,x),split(readline(f)," "))
+	stones::Vector{Int} = map(
+		x->parse(Int,x),
+		split(readline(f)," ")
+		)
 	close(f)
 	return stones
 end
